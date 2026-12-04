@@ -36,6 +36,16 @@ licensed and open-access, through a standard API called **SHINE**.
 - [RISE-MPIWG.github.io](https://github.com/RISE-MPIWG/RISE-MPIWG.github.io) – DH2020 RISE workshop materials
 
 ## Get everything
+
+With plain git:
+```bash
+for r in rise_middleware rise_rp rise_js_client react-shine-api docusky_widget \
+         eXist-db-xqm-mapper hylg RISE-MPIWG.github.io; do
+  git clone https://github.com/RISE-MPIWG/$r.git
+done
+```
+
+Or with the [GitHub CLI](https://cli.github.com/):
 ```bash
 gh repo list RISE-MPIWG --json name -q '.[].name' | xargs -I{} gh repo clone RISE-MPIWG/{}
 ```
