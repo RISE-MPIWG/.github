@@ -50,7 +50,55 @@ For example, at the resource level:
 
 Metadata is **inherited and overridden** down the hierarchy. Asking for an object's metadata (`GET /api/{collections|resources|sections|content_units}/{uuid}/metadata`) returns what it inherits from its ancestors, with its own metadata merged on top. A language set on a collection therefore applies to every text in it, while a resource, section or content unit can override it with its own value. In the RISE implementation the merge happens at the namespace level, so a namespace set at a lower level replaces the inherited one as a whole.
 
-SHINE metadata was also designed to be JSON-LD compatible, with a `@context` that maps `dublincore` to the [DCMI terms](http://dublincore.org/specifications/dublin-core/dcmi-terms/2012-06-14/?v=terms) and `shine` to the SHINE metadata definition.
+**Making SHINE metadata JSON-LD compatible.** SHINE metadata was meant to be usable as linked data, but RISE never implemented this. Because the metadata is plain JSON with predictable field names, a provider or tool can turn it into JSON-LD by adding a JSON-LD 1.1 `@context`, without changing the metadata itself:
+
+- declare `dublincore` and `shine` as `@nest`, so they act as grouping keys only
+- map each Dublin Core field to its [DCMI term](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/) (`creator` to `dcterms:creator`, and so on)
+- map the SHINE fields to a SHINE vocabulary
+- give the object an `@id`, such as its API URL
+
+Fields the context doesn't map, such as everything under `extra`, are ignored by JSON-LD processors.
+
+<details>
+<summary>Example: the resource above as JSON-LD</summary>
+
+```json
+{
+  "@context": {
+    "@version": 1.1,
+    "dcterms": "http://purl.org/dc/terms/",
+    "shinev": "https://github.com/RISE-MPIWG/.github/blob/main/profile/README.md#",
+    "dublincore": "@nest",
+    "shine": "@nest",
+    "title": "dcterms:title",
+    "creator": "dcterms:creator",
+    "date": "dcterms:date",
+    "description": "dcterms:description",
+    "language": "dcterms:language",
+    "subject": "dcterms:subject",
+    "publisher": "dcterms:publisher",
+    "rights": "dcterms:rights",
+    "source": "dcterms:source",
+    "relation": "dcterms:relation",
+    "coverage": "dcterms:coverage",
+    "format": "dcterms:format",
+    "identifier": "dcterms:identifier",
+    "type": "dcterms:type",
+    "contributors": {"@id": "dcterms:contributor", "@container": "@set"},
+    "resource_type": "shinev:resourceType",
+    "section_type": "shinev:sectionType",
+    "content_unit_type": "shinev:contentUnitType"
+  },
+  "@id": "https://provider.example.org/api/resources/1cdfc71d-cd0b-49c0-96a4-147d82bf05da",
+  "dublincore": {"title": "The Odyssey", "creator": "Homer", "date": "1932"},
+  "shine": {"resource_type": "book", "section_type": "page", "content_unit_type": "line"},
+  "extra": {"anything": "extra"}
+}
+```
+
+A JSON-LD processor reads this as standard Dublin Core statements about the resource, for example `<…/resources/1cdfc71d…> dcterms:creator "Homer"`, plus `resourceType`, `sectionType` and `contentUnitType` statements in the SHINE vocabulary. The SHINE terms use this README as their vocabulary address (`https://github.com/RISE-MPIWG/.github/blob/main/profile/README.md#`), so anyone who looks up a SHINE term lands on its definition here.
+
+</details>
 
 **Minimum endpoints for a resource provider.** A provider joins SHINE by implementing five read-only endpoints, authenticated with an API token sent in the `RISE-API-TOKEN` header:
 
