@@ -15,7 +15,7 @@ licensed and open-access, through a standard API called **[SHINE](#the-shine-api
 
 ## The SHINE API
 
-SHINE is the lasting research output of RISE: a lightweight REST API standard for exchanging texts between the institutions that hold them and the research tools that analyse them. A text repository that exposes its holdings through SHINE can be browsed and imported by any tool that speaks SHINE, without a one-off integration on either side.
+SHINE is the lasting research output of RISE: a lightweight REST API standard for exchanging texts between the institutions that hold them and the research tools that analyse them. A text repository that exposes its material through SHINE can be browsed and imported by any tool compatible with the SHINE API format.
 
 **Data model.** SHINE describes texts as a four-level hierarchy, with every object identified by a `uuid`, returned as JSON, and able to carry its own metadata:
 
