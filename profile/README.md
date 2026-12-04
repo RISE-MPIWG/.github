@@ -1,21 +1,23 @@
 # RISE – Research Infrastructure for the Study of Eurasia
 
-RISE is a digital research infrastructure developed by the
+> **Project status: retired.** The [RISE & SHINE project](https://www.mpiwg-berlin.mpg.de/research/projects/rise-and-shine-research-infrastructure-study-eurasia) at the Max Planck Institute for the History of Science (MPIWG) has ended. The repositories in this organization are kept for reference and are no longer maintained: issues and pull requests will not be answered. The hosted RISE services at `rise.mpiwg-berlin.mpg.de` may no longer be available.
+
+RISE was a digital research infrastructure developed by the
 [Max Planck Institute for the History of Science](https://www.mpiwg-berlin.mpg.de/).
-It securely links third-party research tools with textual collections, both
+It securely linked third-party research tools with textual collections, both
 licensed and open-access, through a standard API called **SHINE**.
 
 [Website](https://rise.mpiwg-berlin.mpg.de/) ·
 [RISE Catalog](https://rise.mpiwg-berlin.mpg.de/resources) ·
 [SHINE docs](https://rise.mpiwg-berlin.mpg.de/pages/doc_for_developers)
 
-## Where to start
+## Who it was for
 
-| You are… | You want… | Start here |
+| Audience | What RISE offered | Relevant code |
 |---|---|---|
-| **Resource provider** (archive, library, scholar with a collection) | Host and publish texts via SHINE and the RISE Catalog | [rise_rp](https://github.com/RISE-MPIWG/rise_rp) – the RP Toolkit |
-| **Research tool developer** | Let users browse and import SHINE resources in your tool | [rise_js_client](https://github.com/RISE-MPIWG/rise_js_client) – the JS Toolkit, or [react-shine-api](https://github.com/RISE-MPIWG/react-shine-api) for React |
-| **Research institute** | Access licensed texts for your members | The [RISE Catalog](https://rise.mpiwg-berlin.mpg.de/resources) |
+| **Resource provider** (archive, library, scholar with a collection) | Hosting and publishing texts via SHINE and the RISE Catalog | [rise_rp](https://github.com/RISE-MPIWG/rise_rp) – the RP Toolkit |
+| **Research tool developer** | Letting their users browse and import SHINE resources inside their tools | [rise_js_client](https://github.com/RISE-MPIWG/rise_js_client) – the JS Toolkit, or [react-shine-api](https://github.com/RISE-MPIWG/react-shine-api) for React |
+| **Research institute** | Access to licensed texts for their members | The [RISE Catalog](https://rise.mpiwg-berlin.mpg.de/resources) |
 
 ## Repositories
 
