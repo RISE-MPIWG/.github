@@ -8,8 +8,6 @@ licensed and open-access, through a standard API called **SHINE**.
 [Website](https://rise.mpiwg-berlin.mpg.de/) ·
 [RISE Catalog](https://rise.mpiwg-berlin.mpg.de/resources) ·
 [SHINE docs](https://rise.mpiwg-berlin.mpg.de/pages/doc_for_developers) ·
-[Forum](https://groups.google.com/d/forum/rise--shine) ·
-info-rise@mpiwg-berlin.mpg.de
 
 ## Where to start
 
