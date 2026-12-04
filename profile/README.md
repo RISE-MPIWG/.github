@@ -19,13 +19,7 @@ SHINE is the lasting research output of RISE: a lightweight REST API standard fo
 
 **Data model.** SHINE describes texts as a four-level hierarchy, with every object identified by a `uuid`, returned as JSON, and able to carry its own metadata:
 
-```mermaid
-flowchart LR
-  C[Collection] --> R[Resource]
-  R --> S[Section]
-  S -->|parentUuid| S
-  S --> U[Content unit]
-```
+<p align="center"><img src="https://raw.githubusercontent.com/RISE-MPIWG/.github/main/profile/shine-data-model.svg" alt="SHINE data model: Collection, Resource, Section (sections can nest through parentUuid), Content unit" width="760"></p>
 
 - **Collection**: a set of resources offered by a provider, such as a database or a corpus
 - **Resource**: a single work, such as a book or a gazetteer, with optional metadata (author, language, …)
