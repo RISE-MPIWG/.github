@@ -17,7 +17,7 @@ licensed and open-access, through a standard API called **[SHINE](#the-shine-api
 
 SHINE is the lasting research output of RISE: a lightweight REST API standard for exchanging texts between the institutions that hold them and the research tools that analyse them. A text repository that exposes its holdings through SHINE can be browsed and imported by any tool that speaks SHINE, without a one-off integration on either side.
 
-**Data model.** SHINE describes texts as a four-level hierarchy, with every object identified by a `uuid` and returned as JSON:
+**Data model.** SHINE describes texts as a four-level hierarchy, with every object identified by a `uuid`, returned as JSON, and able to carry its own metadata:
 
 ```mermaid
 flowchart LR
@@ -31,6 +31,26 @@ flowchart LR
 - **Resource**: a single work, such as a book or a gazetteer, with optional metadata (author, language, …)
 - **Section**: a part of a resource, such as a chapter; sections can nest through `parentUuid`
 - **Content unit**: the text itself, such as a paragraph or a page
+
+**Metadata at every level.** Any object in the hierarchy (collection, resource, section or content unit) can carry metadata as a JSON object, organised in namespaces:
+
+- `dublincore`: descriptive metadata using the Dublin Core elements: `title`, `creator`, `contributors`, `date`, `description`, `language`, `subject`, `publisher`, `rights`, `source`, `relation`, `coverage`, `format`, `identifier` and `type`
+- `shine`: SHINE's own fields, which say what each level of the hierarchy represents for this text: `resource_type`, `section_type` and `content_unit_type`
+- `extra`: anything else a provider wants to expose
+
+For example, at the resource level:
+
+```json
+{
+  "dublincore": { "title": "The Odyssey", "creator": "Homer", "date": "1932" },
+  "shine": { "resource_type": "book", "section_type": "page", "content_unit_type": "line" },
+  "extra": { "anything": "extra" }
+}
+```
+
+Metadata is **inherited and overridden** down the hierarchy. Asking for an object's metadata (`GET /api/{collections|resources|sections|content_units}/{uuid}/metadata`) returns what it inherits from its ancestors, with its own metadata merged on top. A language set on a collection therefore applies to every text in it, while a resource, section or content unit can override it with its own value. In the RISE implementation the merge happens at the namespace level, so a namespace set at a lower level replaces the inherited one as a whole.
+
+SHINE metadata was also designed to be JSON-LD compatible, with a `@context` that maps `dublincore` to the [DCMI terms](http://dublincore.org/specifications/dublin-core/dcmi-terms/2012-06-14/?v=terms) and `shine` to the SHINE metadata definition.
 
 **Minimum endpoints for a resource provider.** A provider joins SHINE by implementing five read-only endpoints, authenticated with an API token sent in the `RISE-API-TOKEN` header:
 
