@@ -7,11 +7,45 @@
 RISE was a digital research infrastructure developed by the
 [Max Planck Institute for the History of Science](https://www.mpiwg-berlin.mpg.de/).
 It securely linked third-party research tools with textual collections, both
-licensed and open-access, through a standard API called **SHINE**.
+licensed and open-access, through a standard API called **[SHINE](#the-shine-api)**.
 
 [Website](https://rise.mpiwg-berlin.mpg.de/) ·
 [RISE Catalog](https://rise.mpiwg-berlin.mpg.de/resources) ·
-[SHINE docs](https://rise.mpiwg-berlin.mpg.de/pages/doc_for_developers)
+[SHINE API](#the-shine-api)
+
+## The SHINE API
+
+SHINE is the lasting research output of RISE: a lightweight REST API standard for exchanging texts between the institutions that hold them and the research tools that analyse them. A text repository that exposes its holdings through SHINE can be browsed and imported by any tool that speaks SHINE, without a one-off integration on either side.
+
+**Data model.** SHINE describes texts as a four-level hierarchy, with every object identified by a `uuid` and returned as JSON:
+
+```mermaid
+flowchart LR
+  C[Collection] --> R[Resource]
+  R --> S[Section]
+  S -->|parentUuid| S
+  S --> U[Content unit]
+```
+
+- **Collection**: a set of resources offered by a provider, such as a database or a corpus
+- **Resource**: a single work, such as a book or a gazetteer, with optional metadata (author, language, …)
+- **Section**: a part of a resource, such as a chapter; sections can nest through `parentUuid`
+- **Content unit**: the text itself, such as a paragraph or a page
+
+**Minimum endpoints for a resource provider.** A provider joins SHINE by implementing five read-only endpoints, authenticated with an API token sent in the `RISE-API-TOKEN` header:
+
+| Endpoint | Returns |
+|---|---|
+| `GET /api/collections` | Collections the caller has access to |
+| `GET /api/collections/{uuid}/resources` | Resources in a collection |
+| `GET /api/resources/{uuid}/sections` | Sections of a resource |
+| `GET /api/sections/{uuid}/content_units` | Content units of a section |
+| `GET /api/resources/{uuid}/metadata` | *(optional)* Metadata of a resource |
+
+**Specifications** (Swagger 2.0):
+- [SHINE Resource Provider API](https://github.com/RISE-MPIWG/rise_middleware/blob/master/swagger/v1/for_resource_providers.json): the minimal contract above
+- [Full SHINE API](https://github.com/RISE-MPIWG/rise_middleware/blob/master/swagger/v1/swagger.json): the complete API as RISE implemented it, including corpora, research tools and import URLs
+- Reference implementations: [rise_rp](https://github.com/RISE-MPIWG/rise_rp) on the provider side, [rise_js_client](https://github.com/RISE-MPIWG/rise_js_client) and [react-shine-api](https://github.com/RISE-MPIWG/react-shine-api) on the tool side
 
 ## Who it was for
 
