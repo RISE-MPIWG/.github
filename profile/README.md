@@ -2,7 +2,7 @@
 
 > **Project status: retired.** The [RISE & SHINE project](https://www.mpiwg-berlin.mpg.de/research/projects/rise-and-shine-research-infrastructure-study-eurasia) at the Max Planck Institute for the History of Science (MPIWG) has ended. The repositories in this organization are kept for reference and are no longer maintained: issues and pull requests will not be answered. The hosted RISE services at `rise.mpiwg-berlin.mpg.de` may no longer be available.
 
-> **Security:** the RISE applications ([rise_middleware](https://github.com/RISE-MPIWG/rise_middleware) and [rise_rp](https://github.com/RISE-MPIWG/rise_rp)) run on end-of-life versions of Rails and Ruby with known, unpatched vulnerabilities, and the hosted services were shut down for this reason. Read the security notes in those repositories before reusing the code.
+> **Security:** the RISE applications ([rise_middleware](https://github.com/RISE-MPIWG/rise_middleware) and [rise_rp](https://github.com/RISE-MPIWG/rise_rp)) run on end-of-life versions of Rails and Ruby with known, unpatched vulnerabilities. Read the security notes in those repositories before reusing the code.
 
 RISE was a digital research infrastructure developed by the
 [Max Planck Institute for the History of Science](https://www.mpiwg-berlin.mpg.de/).
