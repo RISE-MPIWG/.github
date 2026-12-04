@@ -9,8 +9,7 @@ RISE was a digital research infrastructure developed by the
 It securely linked third-party research tools with textual collections, both
 licensed and open-access, through a standard API called **[SHINE](#the-shine-api)**.
 
-[Website](https://rise.mpiwg-berlin.mpg.de/) ·
-[RISE Catalog](https://rise.mpiwg-berlin.mpg.de/resources) ·
+[Project page](https://www.mpiwg-berlin.mpg.de/research/projects/rise-and-shine-research-infrastructure-study-eurasia) ·
 [SHINE API](#the-shine-api)
 
 ## The SHINE API
@@ -115,7 +114,7 @@ A JSON-LD processor reads this as standard Dublin Core statements about the reso
 |---|---|---|
 | **Resource provider** (archive, library, scholar with a collection) | Hosting and publishing texts via SHINE and the RISE Catalog | [rise_rp](https://github.com/RISE-MPIWG/rise_rp) – the RP Toolkit |
 | **Research tool developer** | Letting their users browse and import SHINE resources inside their tools | [rise_js_client](https://github.com/RISE-MPIWG/rise_js_client) – the JS Toolkit, or [react-shine-api](https://github.com/RISE-MPIWG/react-shine-api) for React |
-| **Research institute** | Access to licensed texts for their members | The [RISE Catalog](https://rise.mpiwg-berlin.mpg.de/resources) |
+| **Research institute** | Access to licensed texts for their members | The RISE Catalog, served by a [RISE middleware](https://github.com/RISE-MPIWG/rise_middleware) instance |
 
 ## Repositories
 
